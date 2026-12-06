@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@369&display=swap" rel="stylesheet">
+  <title>Dani</title>
+  <style>
+    /* ÚNICO LUGAR PARA MODIFICAR EL DISEÑO */
+    :root {
+      --font: 'Roboto', sans-serif;
+      --font-size: 12pt;
+      --line-height: 15pt;
+      --letter-spacing: 0;
+      --weight: 369;
+      --text: #000;
+      --background: #fff;
+      --space: 20px;
+      --active: #000;
+      --visited: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--background);
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--background);
+      font-family: var(--font);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      font-weight: var(--weight);
+      font-kerning: normal;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--active);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space);
+      padding: var(--space);
+      align-items: start;
+    }
+
+    .index {
+      grid-column: 1;
+      position: sticky;
+      top: var(--space);
+      min-width: 0;
+    }
+
+    .index nav a {
+      display: block;
+    }
+
+    .index .site-name {
+      display: block;
+      margin-bottom: var(--space);
+    }
+
+    .index .secondary {
+      margin-top: var(--space);
+    }
+
+    .content {
+      grid-column: 2 / span 6;
+      min-width: 0;
+    }
+
+    .description {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space);
+      margin: 0 0 var(--space);
+    }
+
+    .description>div {
+      grid-column: span 4;
+    }
+
+    .description p {
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space);
+      align-items: start;
+    }
+
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: var(--space);
+    }
+
+    .span-1 {
+      grid-column: span 1;
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    .span-3 {
+      grid-column: span 3;
+    }
+
+    .span-4 {
+      grid-column: span 4;
+    }
+
+    .span-5 {
+      grid-column: span 5;
+    }
+
+    .span-6 {
+      grid-column: span 6;
+    }
+
+    figure video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Pantallas estrechas: misma lógica, menos columnas disponibles */
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .index,
+      .content {
+        grid-column: 1;
+      }
+
+      .index {
+        position: static;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery>figure {
+        grid-column: span 2;
+      }
+
+      .gallery>.span-1 {
+        grid-column: span 1;
+      }
+
+      .description {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .description>div {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="index">
+      <a class="site-name" href="#about">Daniel</a>
+      <nav aria-label="Proyectos">
+
+        <a href="#gaza">PostersXGaza</a>
+        <a href="#bruc">Sauna Bruc</a>
+        <a href="#mature">Mature Bar</a>
+        <a href="#bcnatal">BCNatal</a>
+        <a href="#spehv">SPEHV</a>
+        <a href="#quietud">De la Quietud al Moviment</a>
+        <a href="#erc">ERC</a>
+        <a href="#prosieben">ProSieben</a>
+        <a href="#nvius">Nvius</a>
+        <a href="#nexon">Nexon</a>
+        <a href="#liveplex">Liveplex</a>
+        <a href="#diasan">Diasan y Noomura</a>
+        <a href="#intermission">Intermission</a>
+        <a href="#solo">Solo Para Dos</a>
+        <a href="#elena">Elena Cifuentes</a>
+        <a href="#spaf">SPAF</a>
+        <a href="#sagrada">Sagrada Familia</a>
+        <a href="#atlas">Atlas Dreams</a>
+        <a href="#nuria">Nuria Romeu</a>
+        <a href="#vdc">Vdc2020</a>
+      </nav>
+    </aside>
+    <main id="project" class="content" aria-live="polite"></main>
+  </div>
+
+  <template id="project-about">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div><a href="https://www.instagram.com/danielfrombarcelona/" target="_blank">Instagram.</a></div>
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p style="font-size: 36pt; line-height: 40pt;">Graphic designer from Barcelona, trained at Central
+            Saint Martins, working across print, digital and video.</p>
+        </div>
+      </section>
+
+    </article>
+  </template>
+
+  <template id="project-gaza">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Posters x Gaza.<br>DHub, ADG-FAD.<br><br>My contribution to
+            PostersxGaza, an initiative promoted by ADG-FAD. The posters will be sold
+            at the Disseny Market BCN on December 12-14, and the proceeds will go to Médicos sin
+            Fronteras. “Something is always happening” presents a compilation of materials found during research:
+            Images, memes,
+            lists, news… The poster neither affirms nor denies, but rather displays the research, the process, and the
+            desire to understand as the final outcome.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+        <figure class="span-2"><img src="img/gaza/gaza.png" alt="Imagen de ejemplo dos">
+          <figcaption></figcaption>
+        </figure>
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Barcelona 2024.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-bruc">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Sauna Bruc 50th anniversary.<br>Grupo Sauna Bruc.<br><br>Sauna Bruc, one of Barcelona's oldest LGTBIQ+
+            landmarks, is celebrating
+            its 50th anniversary with new inclusive parties. I was asked to design a poster for the occasion. We settled
+            on a typographic design where
+            each event
+            is represented by a unique font style within the same typeface, symbolizing diversity within unity, all
+            different, all the same.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-3"><img src="img/bruc/bruc_4.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/bruc/bruc_1.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2023.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-mature">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Mature Bar.<br>Grupo Sauna Bruc.<br><br>Mature is a unique bar in Barcelona catering to mature
+            men,
+            but it initially struggled to attract its target audience. To establish its presence, the bar sought a new
+            visual identity and communication strategy. Drawing inspiration from aesthetics of
+            70s gay porn, we used these elements to shape the bar's identity. Each table menu featured
+            distinct images paying tribute to 70s men, the menus were designed to be collectible, much like an airline's
+            passenger
+            information infographics. A lightbox sign at the entrance gradually changed colors throughout
+            the evening, transitioning from green at opening time to orange at closing.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/mature/mature_1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_6.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_5.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_7.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_8.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2"><img src="img/mature/mature_3.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/mature/mature_3.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/mature/mature_4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_9.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/mature/mature_10.png" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div><br>
+          <p>Barcelona 2023.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-bcnatal">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>BCNatal Fetal Medicine Research Center.<br>Hospital Clínic de Barcelona, Fundació "la Caixa", Fundació Sant
+            Joan de Déu.<br><br>Bcnatal Fetal Medicine Research Center is a joint initiative by Hospital Clí­nic de
+            Barcelona, Fundació "la Caixa" and Fundació Sant Joan de Déu. Despite being active for 10 years,
+            the center had never developed a communication system, all they had is a logo. I was hired to
+            define and implement a full communication strategy and visual system. This included the
+            development of brand guidelines, social media strategy, visual templates, and internal workflows. I
+            analyzed the logo already in use and broke it down into CMYK components to build a palette inspired
+            by its deconstrution. I created templates, internal and external
+            newsletters, social graphics and job postings. I centralized all communication
+            tools and wrote guidelines. I also designed an animated video for social
+            media to promote their newly launched website, designed by an external team.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/bcnatal/bcnatal_1.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/bcnatal/bcnatal_2.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/bcnatal/bcnatal_7.jpg" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-1"><img src="img/bcnatal/bcnatal_3.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/bcnatal/bcnatal_4.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/bcnatal/bcnatal_5.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/bcnatal/bcnatal_6.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/bcnatal/bcnatal_8.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/bcnatal/bcnatal_10.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/bcnatal/bcnatal_13.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/bcnatal/bcnatal_14.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/bcnatal/bcnatal_11.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2022.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-spehv">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>SPEHV.<br>Sociedad por la Proteccion de los Edificios Históricos de
+            Viladecans.<br><br>The association's poster treats letters as if they were citizens
+            themselves, eliminating typographic hierarchies. Different choregrafies sets were created to represent
+            different senses, choreographing the text into various compositions,
+            which were used across different visual formats. For the printed posters, frames from these animations were
+            extracted, none were ever the same.</p>
+        </div>
+      </section>
+
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+      </section>
+
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/spehv/13.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/spehv/14.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/spehv/15.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/spehv/16.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/spehv/17.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/spehv/18.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/spehv/4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/5.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/9.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/7.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/6.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/10.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spehv/11.png" alt="Imagen de ejemplo uno"></figure>
+
+
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2022.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-quietud">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>De la Quietud al Moviment.<br>Quimbel-do, Isabel Ollé, LAVISIVA.<br><br>"De la Quietud al Moviment" is a
+            workshop by dancers Isabel Olle and Quimbe-do. To reflect the theme of movement, I designed a calendar
+            layered as a separate layer information. Also an animated logo works as a
+            mascot for the activities, or as a fly on videos.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/quietud/2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/quietud/3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/quietud/4.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2019.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-erc">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>ERC Viladecans.<br>Esquerra Republicana de Catalunya.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/erc/erc_1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/erc/erc_2.png" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2017.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-prosieben">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>ProSieben Games.<br>ProSiebenSat.1, Nexon, Nvius, Liveplex.<br><br>
+            I joined the company in Berlin as a freelance graphic designer, where my role quickly went beyond visual
+            design to fully establish the art direction, UX/UI, and communication structure for PC titles developed by
+            Nexon Corea and Nvius. Initially, the platforms lacked any defined art direction strategy. Customer support
+            uploaded random images and pasted promotional texts without design. I adapted my design style to
+            the game's own interfaces, but applied design best practices, I programmed web design elements to
+            build a real user experience.
+            Typographic was a key part of the impact. I implemented an agile workflow, conducted extensive testing, and
+            created reusable code components that
+            automated processes and connected 8 different departments. This transitioned the company from having zero UX
+            to a fully coded system, while also allowing the team to launch campaigns in hours rather than days. A
+            crucial change was shifting the visual focus from generic art to enhanced in-game visuals, showcasing the
+            actual products players were purchasing. As a result, sales significantly increased and the company grew
+            structurally, creating new departments such
+            as localization to handle the new workflow for 7 languages. I started alone and eventually directed a team
+            of three.
+          </p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-1"><img src="img/prosieben/7.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/11.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/16.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/8.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/15.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/10.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/20.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/21.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/17.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/22.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/18.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/12.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/5.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/13.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/6.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/29.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/30.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/9.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/14.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/19.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/28.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/24.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/25.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/26.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/23.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/prosieben/27.png" alt="Imagen de ejemplo uno"></figure>
+
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2014/2018.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-nvius">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Nvius Korea.<br>ProSieben Games.<br><br>MMORPG published by ProSiebenSat.1
+            Games, originating from the Korean developer Nvius. When the company acquired the title, it only included a
+            standard set of 20 generic images, which customer
+            support was reusing for all promotions without direction. I moved away from these
+            standard assets and entered the game to capture raw material. However, the visuals shown are not direct
+            screenshots. I manually cut out characters, extracted in-game backgrounds, and composed entirely new scenes
+            to create narrative situations that felt authentic to the game. This was intensive, manual composition work
+            in Photoshop. While this gallery presents just some launcher art, each campaign generated around 50
+            additional assets for social media, YouTube and other platforms.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/eos/1.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/2.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/3.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/4.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/5.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/6.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/7.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/8.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/18.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/9.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/10.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/17.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/11.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/12.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/13.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/14.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/15.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/eos/16.gif" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Berlin 2014/2018.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-nexon">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Nexon.<br>ProSieben Games.<br><br>An MMORPG originally developed by Nexon and published in the West by
+            ProSiebenSat.1 Games. I
+            worked as a solo freelancer in Berlin from 2014 to 2018, tasked with overhauling the graphic design and
+            communication for the title. I found a game thriving solely on its loyal community, entirely lacking art
+            direction.
+            I developed a user interface that matched the game but with modern UXUI practices. I
+            shifted the focus from generic assets to taking in-game screenshots and enhancing them into
+            visuals, which directly improved revenue by showing players exactly what they were purchasing. To streamline
+            cross-department workflows, I created an Excel-based templates, archives, code funtions and agile
+            methodologies. The system was designed for mass production. The art
+            direction of each launcher generated up to 50 additional assets. Every campaign-launcher had 50 derivative
+            assets.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/sy/a.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/c.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/g.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/1.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/3.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/8.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/10.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/11.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sy/4.gif" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-1"><img src="img/sy/2.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/5.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/6.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/7.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/9.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/12.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/13.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/14.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/15.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/16.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/17.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/18.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/19.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/20.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/21.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/22.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/25.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/26.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/27.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/28.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/29.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/31.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/32.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/sy/35.gif" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-3"><img src="img/sy/d.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-3"><img src="img/sy/e.jpg" alt="Imagen de ejemplo uno"></figure>
+
+
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div><br>
+          <p>Berlin 2014/2018.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-liveplex">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p> Liveplex.<br>Prosieben Games.<br><br>MMORPG originally developed by Liveplex and published in Europe by
+            ProSiebenSat.1 Games. As a freelancer I led the art direction, developing marketing materials,
+            graphic design, and UX/UI. I utilized the developer's high-quality assets as a base. I adapted the game's UI
+            style, but applying UX/UI best
+            practices. I designed approximately three launchers per week.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/sb/sb_1.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_2.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_3.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_4.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_5.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_6.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_7.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_8.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_9.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_10.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_11.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_12.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_13.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_14.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_15.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_16.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_18.gif" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/sb/sb_19.gif" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div><br>
+          <p>Berlin 2014/2018.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-diasan">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Diasan y Noomura.<br>MPK.<br><br>Noomura refers to a jellyfish off the coast of Japan, known for
+            their
+            massive size of up to 3 meters, which can sink fishing boats. Inspired by
+            this, musician MPK created a song about the Noomura jellyfish sinking the Daisan. The video,
+            produced in a single shot, narrates
+            this story.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/1.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/2.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/3.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/4.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/5.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/6.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/7.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/8.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/diasan/9.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2014.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-intermission">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Intermission Group Show.<br>KKKB.</p>
+        </div>
+      </section>
+
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/intermission/1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/intermission/2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/intermission/3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/intermission/4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-3"><img src="img/intermission/5.png" alt="Imagen de ejemplo uno"></figure>
+
+
+
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2013.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-solo">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Solo Para Dos.<br>AA Trans.<br><br>Flyer-invitation-postcard for the improvisation piece "Solo Para Dos".
+          </p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-3"><img src="img/spd/1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-3"><img src="img/spd/2.png" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2013.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-elena">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Elena Cifuentes interior design.<br><br>Elena's identity uses font Futura because of its
+            object-like presence, allowing us to treat typography as physical object. The interaction between ink and
+            surface evokes the qualities of light, an essential in Elena's work.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/elena/elena_5.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/elena/elena_4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/elena/elena_7.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/elena/elena_1.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/elena/elena_3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/elena/elena_8.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/elena/elena_6.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/elena/elena_3.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/elena/elena_9.png" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2012.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-spaf">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>SPAF State Agent.<br><br>SPAF is a family-run real estate agency based in Castelldefels, near Barcelona,
+            focused on high-end properties. Each letter of the name corresponds to a family member's initial. The logo
+            merges these four letters into a single geomettry to form a building.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/spaf/spaf_1.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spaf/spaf_2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spaf/spaf_4.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2"><img src="img/spaf/spaf_3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spaf/spaf_6.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/spaf/spaf_5.jpg" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2012.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-sagrada">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Sagrada Familia: Moved by Beauty.<br>Magrada Proyectos.<br><br>In 2011, on the occasion of World Youth Day
+            and the Pope's visit to Madrid, architect Chiara Curti conceived an exhibition that imagined bringing the
+            Sagrada Familia to Madrid. Mathías Gravenhorst, founder of Magrada Proyectos and Chiara's husband,
+            commissioned me to design the exhibition, which occupied approximately 500 m² of printed fabric panels in
+            Madrid's Parque del Retiro. Working closely with Chiara as the art director. We used the colours of the
+            horizon to
+            distinguish the different themes. Years later, I realised that we had
+            unintentionally used the colours of the rainbow flag for a church event.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/moved/moved.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_3.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/moved/moved_2.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/moved/1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/5.png" alt="Imagen de ejemplo uno"></figure>
+
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>The catalogue was designed to reproduce the experience of the exhibition in book form.
+            We developed a publication that
+            unfolded from an A6 size to an A3. The catalogue retained the
+            exhibition's graphic identity, panels and colours. Both the exhibition and the catalogue encouraged viewrs
+            to wonder.</p>
+        </div>
+      </section>
+
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-1"><img src="img/moved/moved_7.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_8.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_9.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_11.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_12.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_14.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_18.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_16.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-1"><img src="img/moved/moved_19.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-1"><img src="img/moved/moved_15.png" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-1"><img src="img/moved/moved_17.png" alt="Imagen de ejemplo uno"></figure>
+
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>We built scale models of the exhibition to study how visitors
+            would interact. The exhibition was subsequently presented also in South America.</p>
+        </div>
+      </section>
+
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/moved/moved_20.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_21.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_22.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_23.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_30.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_24.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_29.jpg" alt="Imagen de ejemplo uno"></figure>
+
+        <figure class="span-2"><img src="img/moved/moved_31.jpg" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/moved/moved_32.jpg" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2011.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-atlas">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Atlas Dreams.<br>Nuria Romeu an Daniel Pérez.<br><br>Atlas Dreams is a self-published booklet created
+            alongside the development of Nuria Romeu’s website.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2"><img src="img/atlas/atlas_1.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_2.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_3.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_4.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_5.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_6.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_7.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_8.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_9.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_10.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_11.png" alt="Imagen de ejemplo uno"></figure>
+        <figure class="span-2"><img src="img/atlas/atlas_12.png" alt="Imagen de ejemplo uno"></figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2011.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-nuria">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Nuria Romeu.<br><br>Nuria´s paintings, which resemble maps of unknown worlds, inspired the website's
+            concept, the website is a 1:1 map of her works, that you can navigate.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/nuria/nuria_1.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/nuria/nuria_2.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/nuria/nuria_3.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2011.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <template id="project-vdc">
+    <article>
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p>Vdc2020 Arq. Técnica.<br><br>Vdc2020 is an architecture studio based in Barcelona. Its visual identity
+            looks at space as a fundamental element of architecture. The name transforms into an element from the
+            periodic table, that can be used to label objects and spaces.</p>
+        </div>
+      </section>
+      <section class="gallery" aria-label="Imágenes del proyecto">
+
+        <figure class="span-2">
+          <video autoplay loop muted playsinline>
+            <source src="img/vdc/vdc_1.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <figure class="span-2"><img src="img/vdc/vdc_2.png" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_3.png" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_4.png" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_5.gif" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_6.png" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_7.png" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_8.png" alt="Imagen de ejemplo uno">
+        </figure>
+        <figure class="span-2"><img src="img/vdc/vdc_9.png" alt="Imagen de ejemplo uno">
+        </figure>
+
+      </section>
+
+      <section class="description" aria-label="Descripción del proyecto">
+        <div>
+          <p><br>Barcelona 2010.</p>
+        </div>
+      </section>
+    </article>
+  </template>
+
+  <script>
+    const main = document.getElementById('project');
+    function showProject() {
+      const slug = decodeURIComponent(location.hash.slice(1)) || 'gaza';
+      const template = document.getElementById('project-' + slug) || document.getElementById('project-generic');
+      main.replaceChildren(template.content.cloneNode(true));
+      document.title = 'Daniel / ' + slug.replaceAll('-', ' ');
+    }
+    window.addEventListener('hashchange', showProject);
+    showProject();
+  </script>
+</body>
+
+</html>
